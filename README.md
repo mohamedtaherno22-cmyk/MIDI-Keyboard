@@ -35,10 +35,10 @@ This is my attempt to design a MIDI keypad from scratch. I drew inspiration from
 
 # PCB
 **A large PCB with dimensions of (140 mm × 90 mm)**
-
+<img width="791" height="581" alt="image" src="https://github.com/user-attachments/assets/48860cd7-26f8-4eba-88ae-b927b5b72551" />
 <img width="1089" height="763" alt="image" src="https://github.com/user-attachments/assets/0e966227-c89f-4517-ae56-df0d8d1b9298" />
 
 
 **A smaller version designed to fit within a 100 × 100 mm board**
-
+<img width="870" height="809" alt="image" src="https://github.com/user-attachments/assets/163933ce-9219-46dd-989a-50689c66cc86" />
 <img width="1675" height="895" alt="image" src="https://github.com/user-attachments/assets/756a1d04-5b59-4cc5-a69e-c7e67302a147" />
