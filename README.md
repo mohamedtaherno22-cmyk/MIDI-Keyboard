@@ -2,14 +2,14 @@
 
 This is my attempt to design a MIDI keypad from scratch. I drew inspiration from devices like the AKAI MPK Mini MK3, KORG nanoKEY2, and the Hack Club team's keypad. I used KiCad for the schematic and PCB design, with an ESP32S as the MCU.
 
-Features
+# Features
 - **9 Capacitive Touch Keys.**
 - **3 Rotary Encoders.**
 - **4 Mechanical Keyboard Switches.** Additional tactile inputs.
 - **2 Slide Potentiometers:** For controlling continuous values.
 - **ESP32S (30-pin):** MCU responsible for handling the inputs and MIDI functionality.
 
-Hardware
+# Hardware
 - ESP32S (30-pin): MCU that processes the inputs and handles MIDI communication.
 - 9 Capacitive Touch Keys: Detect touch inputs for triggering MIDI signals.
 - 3 Rotary Encoders: Allow for adjusting parameters and values.
