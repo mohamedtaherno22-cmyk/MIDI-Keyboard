@@ -30,6 +30,9 @@ This is my attempt to design a MIDI keypad from scratch. I drew inspiration from
 | Estimated Shipping | - | - | - | $0.00 | - |
 | **Total** | | | | **$25.23** | |
 
+# Firmware: 
+- I modified the firmware in the midi-keypad guide using ChatGPT. 
+
 # Schematic
 <img width="1224" height="678" alt="image" src="https://github.com/user-attachments/assets/9629754d-f965-4dfa-9380-9ee35f177a5b" />
 
