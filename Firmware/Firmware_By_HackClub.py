@@ -39,30 +39,59 @@ keyboard = KMKKeyboard()
 midi = MidiKeys()
 media_keys = MediaKeys()
 
+
+
 keyboard.matrix = [
-    # Touch pads 1-7 (keys 0-6)
-    TouchScanner([pin.GPIO13, pin.GPIO12, pin.GPIO11, pin.GPIO10, pin.GPIO9, pin.GPIO8, pin.GPIO7]),
+    # Touch pads 1-9 (keys 0-8)
+    TouchScanner([
+        pin.GPIO13, pin.GPIO12, pin.GPIO14,
+        pin.GPIO27, pin.GPIO33, pin.GPIO32,
+        pin.GPIO2, pin.GPIO4, pin.GPIO16
+    ]),
     # Switches SW1-SW3 (keys 7-9)
-    KeysScanner([pin.GPIO4, pin.GPIO5, pin.GPIO6], value_when_pressed=False, pull=True),
+    KeysScanner([pin.GPIO36, pin.GPIO39, pin.GPIO34, pin.GPIO35], value_when_pressed=False, pull=True),
 ]
 
 # Touch pads play a C major scale, switches play drum sounds
 keyboard.keymap = [[
-    KC.MIDI_NOTE(60), KC.MIDI_NOTE(62), KC.MIDI_NOTE(64), KC.MIDI_NOTE(65),
-    KC.MIDI_NOTE(67), KC.MIDI_NOTE(69), KC.MIDI_NOTE(71),
-    KC.MIDI_NOTE(36), KC.MIDI_NOTE(38), KC.MIDI_NOTE(42),  # kick, snare, hi-hat
+    # Touch pads: C major scale
+    KC.MIDI_NOTE(60),  # C4
+    KC.MIDI_NOTE(62),  # D4
+    KC.MIDI_NOTE(64),  # E4
+    KC.MIDI_NOTE(65),  # F4
+    KC.MIDI_NOTE(67),  # G4
+    KC.MIDI_NOTE(69),  # A4
+    KC.MIDI_NOTE(71),  # B4
+    KC.MIDI_NOTE(72),  # C5
+    KC.MIDI_NOTE(74),  # D5
+
+    # Switches: Drum sounds
+    KC.MIDI_NOTE(36),  # Kick
+    KC.MIDI_NOTE(38),  # Snare
+    KC.MIDI_NOTE(42),  # Hi-hat
+    KC.MIDI_NOTE(46),  # Open hi-hat
 ]]
 
 # Rotary encoder controls your computer's volume
 encoder = EncoderHandler()
-encoder.pins = ((pin.GPIO43, pin.GPIO44, None),)  # A = TX, B = RX, no button
-encoder.map = [((KC.VOLD, KC.VOLU, KC.NO),)]
+
+encoder.pins = (
+    (pin.GPIO23, pin.GPIO22, None),  # Encoder 1
+    (pin.GPIO19, pin.GPIO21, None),  # Encoder 2
+    (pin.GPIO17, pin.GPIO18, None),  # Encoder 3
+)
+
+encoder.map = [
+    ((KC.VOLD, KC.VOLU, KC.NO),),  # Encoder 1: Computer volume
+    ((KC.MIDI_CC(10, -1), KC.MIDI_CC(10, 1), KC.NO),),  # Encoder 2
+    ((KC.MIDI_CC(11, -1), KC.MIDI_CC(11, 1), KC.NO),),  # Encoder 3
+]
 
 # Sliders send MIDI CC 1 (mod wheel) and CC 7 (volume)
 sliders = PotentiometerHandler()
 sliders.pins = (
-    (pin.GPIO2, lambda state: midi.send(ControlChange(1, state.position))),
-    (pin.GPIO1, lambda state: midi.send(ControlChange(7, state.position))),
+    (pin.GPIO26, lambda state: midi.send(ControlChange(1, state.position))),
+    (pin.GPIO56, lambda state: midi.send(ControlChange(7, state.position))),
 )
 
 keyboard.modules = [midi, encoder, sliders]
